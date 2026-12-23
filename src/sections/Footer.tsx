@@ -1,3 +1,4 @@
+import { useOpeningHours } from '@/hooks/useOpeningHours';
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { gsap } from 'gsap';
@@ -12,13 +13,9 @@ const quickLinks = [
   { name: 'Contact', to: '/contact/' },
 ];
 
-const openingHours = [
-  { day: 'Monday – Friday', hours: '7:00 – 18:00' },
-  { day: 'Saturday', hours: '7:30 – 18:00' },
-  { day: 'Sunday', hours: '8:00 – 18:00' },
-];
 
 export default function Footer() {
+  const { festive, openingHours } = useOpeningHours();
   const footerRef = useRef<HTMLElement>(null);
   const columnsRef = useRef<HTMLDivElement>(null);
   const logoRef = useRef<HTMLDivElement>(null);
@@ -218,14 +215,14 @@ export default function Footer() {
           {/* Opening Hours */}
           <div className="footer-column rounded-lg border border-white/10 bg-white/[0.03] p-3.5 md:border-0 md:bg-transparent md:p-0 lg:pt-1">
             <h4 className="mb-3 font-body text-[11px] font-semibold uppercase tracking-[0.22em] text-gray-300 md:mb-6 md:text-sm md:tracking-wider">
-              Opening Hours
+              {festive ? 'Christmas Opening Hours' : 'Opening Hours'}
             </h4>
             <ul className="space-y-2.5 md:space-y-3">
               {openingHours.map((item) => (
                 <li key={item.day} className="flex items-center justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-2.5">
                     <Clock size={16} className="text-coral-on-dark flex-shrink-0 md:size-[18px]" />
-                    <span className="text-gray-300 text-xs block truncate md:text-sm">{item.day}</span>
+                    <span className="text-gray-300 text-xs block md:text-sm">{item.day}</span>
                   </div>
                   <span className="text-gray-400 text-xs shrink-0 md:text-sm">{item.hours}</span>
                 </li>

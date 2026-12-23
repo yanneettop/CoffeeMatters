@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Hero from '../sections/Hero';
+import ChristmasHours from '../sections/ChristmasHours';
 import SignatureSection from '../sections/SignatureSection';
 import OurCoffee from '../sections/OurCoffee';
 import SweetsBrunch from '../sections/SweetsBrunch';
@@ -62,6 +63,7 @@ export default function HomePage() {
     <>
       <Seo path="/" />
       <Hero />
+      <ChristmasHours />
       <SignatureSection />
       <div className="block"><ScrollMarquee direction={-1} /></div>
       <OurCoffee />

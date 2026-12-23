@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+import { useOpeningHours } from '@/hooks/useOpeningHours';
 import { useEffect, useRef, useCallback } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -9,6 +11,7 @@ const MOBILE_HERO_MAX_WIDTH = 639;
 const LIGHT_HERO_MAX_WIDTH = 1180;
 
 export default function Hero() {
+  const { festive, today } = useOpeningHours();
   const heroRef = useRef<HTMLDivElement>(null);
   const bgRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
@@ -591,7 +594,15 @@ export default function Hero() {
         >
           📍 Brick Lane, London E1
         </a>
-        <span className="text-white/35">⏰ Mon–Fri 7am–6pm · Sat 7:30am–6pm · Sun 8am–6pm</span>
+        {festive && today ? (
+          <a href="#christmas-opening-hours" className="text-white/90 hover:text-white underline underline-offset-4">
+            ⏰ Today {today.hours} · Christmas hours
+          </a>
+        ) : (
+          <Link to="/contact/" className="text-white/80 hover:text-white underline underline-offset-4">
+            ⏰ Today {today?.hours} · Opening hours
+          </Link>
+        )}
       </div>
 
       {/* Terracotta bokeh — desktop only, clustered at heading edges */}

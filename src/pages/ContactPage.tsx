@@ -1,3 +1,4 @@
+import { useOpeningHours } from '@/hooks/useOpeningHours';
 import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { useForm } from 'react-hook-form';
@@ -20,14 +21,10 @@ type ContactFormData = z.infer<typeof contactSchema>;
 
 const WEB3FORMS_ACCESS_KEY = '71f9a8c2-6394-476e-9798-bee3f2424d3e';
 
-const openingHours = [
-  { day: 'Monday – Friday', hours: '7:00 – 18:00' },
-  { day: 'Saturday', hours: '7:30 – 18:00' },
-  { day: 'Sunday', hours: '8:00 – 18:00' },
-];
 
 /* ── Contact Page ─────────────────────────────────────────── */
 export default function ContactPage() {
+  const { festive, openingHours } = useOpeningHours();
   const pageRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLDivElement>(null);
   const infoRef = useRef<HTMLDivElement>(null);
@@ -199,13 +196,13 @@ export default function ContactPage() {
                 <div className="flex-shrink-0 w-10 h-10 rounded-full bg-coral/10 flex items-center justify-center">
                   <Clock size={20} className="text-coral" />
                 </div>
-                <div>
-                  <h3 className="font-display text-lg text-[var(--text-primary)] mb-3">Opening Hours</h3>
+                <div className="min-w-0 flex-1">
+                  <h3 className="font-display text-lg text-[var(--text-primary)] mb-3">{festive ? 'Christmas Opening Hours' : 'Opening Hours'}</h3>
                   <ul className="space-y-2">
                     {openingHours.map((item) => (
                       <li key={item.day} className="flex justify-between gap-4 font-body text-sm">
                         <span className="text-[var(--text-primary)]">{item.day}</span>
-                        <span className="text-[var(--text-secondary)]">{item.hours}</span>
+                        <span className="text-[var(--text-secondary)] shrink-0 tabular-nums">{item.hours}</span>
                       </li>
                     ))}
                   </ul>
